@@ -1,6 +1,0 @@
-{
-  "name": "Ateneu",
-  "description": "Plataforma d'aprenentatge interactiu amb temari universitari per dominar cuina intermèdia, català A1, programació web, producció musical i climatologia.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

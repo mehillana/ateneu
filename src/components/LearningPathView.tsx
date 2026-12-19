@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import {
+  Award,
   BookOpen,
   Check,
   ChevronRight,
@@ -9,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Course, Lesson, Unit, UserProgress } from '../types/curriculum';
 import { getAllLessonsForCourse } from '../data/courses';
+import { CertificateView } from './CertificateView';
 
 interface LearningPathViewProps {
   courses: Course[];
@@ -31,6 +34,7 @@ export function LearningPathView({
   onOpenSyllabus,
   onOpenReview
 }: LearningPathViewProps) {
+  const [certificatObert, setCertificatObert] = useState(false);
   const flatLessons = getAllLessonsForCourse(course);
   const completedCount = flatLessons.filter(
     (item) => Boolean(progress.completedLessons[item.lesson.id])
@@ -128,7 +132,25 @@ export function LearningPathView({
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
               {course.subtitle}
             </p>
+            {completedCount === flatLessons.length ? (
+              <button
+                type="button"
+                onClick={() => setCertificatObert(true)}
+                className="mt-4 inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
+                style={{ backgroundColor: course.accentColor }}
+              >
+                <Award className="h-4 w-4" /> Has acabat el curs! Obtén el certificat
+              </button>
+            ) : (
+              <p className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-slate-500">
+                <Award className="h-4 w-4" />
+                {flatLessons.length - completedCount === 1 ? 'Acaba l’última lliçó per obtenir el certificat imprimible.' : `Acaba les ${flatLessons.length - completedCount} lliçons que falten per obtenir el certificat imprimible.`}
+              </p>
+            )}
           </div>
+          {certificatObert && (
+            <CertificateView course={course} progress={progress} onClose={() => setCertificatObert(false)} />
+          )}
 
           <div className="mt-6 space-y-6">
             {course.units.map((unit) => {

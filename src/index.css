@@ -35,3 +35,75 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Certificat ---------- */
+.certificat {
+  container-type: inline-size;
+  aspect-ratio: 297 / 210;
+  width: 100%;
+  background: #fffdf8;
+  color: #0f172a;
+  font-family: var(--font-sans);
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 10px 30px rgb(15 23 42 / 0.12);
+}
+.certificat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent) 0, transparent 38%),
+    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--accent) 12%, transparent) 0, transparent 40%);
+}
+.certificat-marc {
+  position: absolute;
+  inset: 3.2cqi;
+  border: 0.25cqi solid #0f172a;
+  outline: 0.12cqi solid var(--accent);
+  outline-offset: -1.2cqi;
+  padding: 4cqi 6cqi;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.certificat-cap { display: flex; align-items: center; gap: 1.4cqi; align-self: flex-start; text-align: left; }
+.certificat-cap img { width: 4.6cqi; height: 4.6cqi; border-radius: 1cqi; }
+.certificat-marca { margin: 0; font-weight: 800; font-size: 2.1cqi; letter-spacing: -0.02em; }
+.certificat-lema { margin: 0; font-size: 1.15cqi; color: #475569; }
+.certificat-tipus { margin: 2.6cqi 0 0; font-size: 1.35cqi; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--accent); }
+.certificat-intro { margin: 1.6cqi 0 0; font-size: 1.6cqi; color: #475569; }
+.certificat-nom { margin: 0.8cqi 0 0; font-size: 4.6cqi; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; border-bottom: 0.15cqi solid #cbd5e1; padding: 0 3cqi 0.8cqi; }
+.certificat-curs { margin: 0.8cqi 0 0; font-size: 2.5cqi; font-weight: 700; letter-spacing: -0.015em; line-height: 1.2; max-width: 80%; }
+.certificat-curs span { font-family: var(--font-mono); font-weight: 600; color: var(--accent); margin-right: 0.6cqi; }
+.certificat-dept { margin: 0.6cqi 0 0; font-size: 1.3cqi; color: #64748b; }
+.certificat-dades { display: flex; gap: 4cqi; margin: 2.4cqi 0 0; }
+.certificat-dades div { display: flex; flex-direction: column; gap: 0.3cqi; }
+.certificat-dades dt { font-size: 1cqi; text-transform: uppercase; letter-spacing: 0.12em; color: #64748b; }
+.certificat-dades dd { margin: 0; font-size: 1.6cqi; font-weight: 700; font-variant-numeric: tabular-nums; }
+.certificat-peu { margin-top: auto; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 4cqi; text-align: left; }
+.certificat-signatura { margin: 0; font-size: 1.6cqi; font-weight: 700; border-top: 0.15cqi solid #0f172a; padding-top: 0.6cqi; min-width: 20cqi; }
+.certificat-carrec { margin: 0.2cqi 0 0; font-size: 1.1cqi; color: #64748b; }
+.certificat-codi { max-width: 42cqi; text-align: right; }
+.certificat-codi p { margin: 0; font-size: 0.95cqi; color: #64748b; line-height: 1.45; }
+.certificat-codi p:first-child { font-family: var(--font-mono); font-size: 1.15cqi; color: #0f172a; margin-bottom: 0.4cqi; }
+
+#certificat-imprimible { display: none; }
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  body.imprimint-certificat > *:not(#certificat-imprimible) { display: none !important; }
+  body.imprimint-certificat #certificat-imprimible { display: block; }
+  body.imprimint-certificat { margin: 0; background: #fff; }
+  #certificat-imprimible .certificat {
+    width: 297mm;
+    height: 210mm;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

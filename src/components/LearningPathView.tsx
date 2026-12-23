@@ -308,6 +308,7 @@ export function LearningPathView({
         {/* Right sidebar: Daily goals, Hearts, Mistakes & Course Syllabus shortcut */}
         <aside className="space-y-6 lg:col-span-4">
           <div className="rounded-xl border border-slate-200 bg-white p-6">
+            <img src={`${import.meta.env.BASE_URL}il/ateneu-xp.webp`} alt="" width={900} height={636} loading="lazy" className="mb-4 w-full rounded-lg bg-white" />
             <h2 className="font-display text-lg font-bold text-slate-900">
               Seguiment diari
             </h2>

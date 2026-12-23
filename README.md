@@ -55,3 +55,7 @@ npm run build
 - **Tailwind CSS v4**
 - **Lucide React**
 - **Web Audio API** (per al laboratori de síntesi sonora)
+
+## Llicència
+
+[GNU GPL v3 o posterior](LICENSE). Pots fer servir, estudiar, modificar i compartir Ateneu, sempre que les versions modificades també siguin lliures amb la mateixa llicència.

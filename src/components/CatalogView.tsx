@@ -66,8 +66,7 @@ export function CatalogView({
           </div>
         </div>
 
-        <div className="space-y-4 lg:col-span-5">
-          <img src={`${import.meta.env.BASE_URL}il/ateneu-general.webp`} alt="" width={1400} height={990} className="w-full rounded-xl border border-slate-200 bg-white" />
+        <div className="lg:col-span-5">
           <div className="rounded-xl border border-slate-200 bg-white p-6">
             <h2 className="font-display text-base font-semibold text-slate-900">
               Expedient acadèmic actual

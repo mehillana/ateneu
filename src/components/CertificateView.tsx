@@ -144,7 +144,6 @@ export function CertificateView({ course, progress, onClose }: CertificateViewPr
             </button>
           </div>
 
-          <img src={`${import.meta.env.BASE_URL}il/ateneu-certificat.webp`} alt="" width={900} height={636} className="mx-auto mt-4 w-full max-w-[240px] rounded-lg" />
           <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
             <label className="flex-1 text-sm font-semibold text-slate-700">
               Nom i cognoms

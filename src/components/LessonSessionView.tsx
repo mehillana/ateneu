@@ -628,7 +628,6 @@ export function LessonSessionView({
           {/* Type 5: Interactive Lab */}
           {exercise.type === 'interactive-lab' && (
             <div className="mt-6 space-y-3">
-              <img src={`${import.meta.env.BASE_URL}il/ateneu-labos.webp`} alt="" width={900} height={636} loading="lazy" className="w-full max-w-[260px] rounded-lg bg-white" />
               <p className="text-sm text-slate-600">{exercise.instruction}</p>
               <p className="font-mono text-xs font-semibold text-blue-700">
                 {exercise.targetDescription}
